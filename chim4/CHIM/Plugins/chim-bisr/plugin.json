@@ -1,0 +1,97 @@
+{
+    "$schema": "https://raw.githubusercontent.com/Dwemer-Dynamics/CHIM/dev/client/docs/plugins/plugin.schema.json",
+    "id": "chim-bisr",
+    "name": "CHIM-BiSR",
+    "version": "1.0.0",
+    "description": "Lets CHIM followers comment on Bathing in Skyrim dirt and bathe themselves when water or a wash basin is nearby.",
+    "authors": [
+        {
+            "name": "hey-danielx",
+            "url": "https://github.com/hey-danielx"
+        }
+    ],
+    "homepage": "https://github.com/hey-danielx/CHIM-BiSR",
+    "api": "^1.0",
+    "requires": {
+        "game_files": ["Bathing in Skyrim.esp"],
+        "script_extender": ["PapyrusUtil"]
+    },
+    "entry": "ChimBisr\\ChimBisrPlugin",
+    "autoload": {
+        "psr-4": {
+            "ChimBisr\\": "src/"
+        }
+    },
+    "hooks": [
+        "dialogue.context.sections",
+        "game.event.recorded",
+        "plugin.turn.requested"
+    ],
+    "load_script": "ChimBisrChim",
+    "settings": {
+        "inject_prompt": {
+            "type": "boolean",
+            "default": true,
+            "label": "Add Hygiene Instructions To Prompts",
+            "description": "Tells NPCs how to treat Bathing in Skyrim dirt, and not to invent dirt nobody has.",
+            "group": "Prompts"
+        },
+        "talk_mention_chance": {
+            "type": "integer",
+            "default": 40,
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "label": "Player Talk Mention Chance (%)",
+            "description": "When you talk to someone who is still dirty, the chance they bring hygiene up in that reply. 0 never, 100 always. Idle lines are separate.",
+            "group": "Prompts"
+        },
+        "include_dirt_changed": {
+            "type": "boolean",
+            "default": true,
+            "label": "Show Hygiene Changes In Prompts",
+            "description": "NPCs see lines such as \"Lydia is quite dirty.\" when someone's dirt tier changes.",
+            "group": "Prompts"
+        },
+        "comment_own_dirt": {
+            "type": "boolean",
+            "default": true,
+            "label": "Followers Comment On Their Own Dirt",
+            "description": "Comments follow Bathing in Skyrim's feeling-dirty stages. Light dirt is a brief complaint, heavy dirt sounds uncomfortable and filth sounds urgent.",
+            "group": "Comments"
+        },
+        "comment_player_dirt": {
+            "type": "boolean",
+            "default": true,
+            "label": "Followers Comment On Your Dirt",
+            "description": "Early dirt is a small remark. When you are filthy, a follower mentions a bad smell and that a bath is overdue.",
+            "group": "Comments"
+        },
+        "allow_bathe_action": {
+            "type": "boolean",
+            "default": true,
+            "label": "Allow Take_Bath",
+            "description": "A dirty follower with soap or a wash rag may wash when they are in water, under a waterfall or next to a wash basin.",
+            "group": "Bathing"
+        }
+    },
+    "event_types": {
+        "dirt_changed": {
+            "description": "The player or a follower reached a new Bathing in Skyrim dirt tier, or is clean again.",
+            "fields": {
+                "tier": {"type": "integer", "required": true, "description": "0 clean, 1 a bit dirty, 2 quite dirty, 3 filthy."},
+                "percent": {"type": "number", "description": "Bathing in Skyrim dirtiness from 0 to 1."},
+                "is_player": {"type": "boolean", "description": "Whether the actor is the player."}
+            },
+            "roles": ["actor"],
+            "visible_to_npcs": true,
+            "lifetime_hours": 24
+        }
+    },
+    "actions": {
+        "Take_Bath": {
+            "available_to": ["follower"],
+            "game": {"script": "ChimBisrChim"}
+        }
+    }
+}

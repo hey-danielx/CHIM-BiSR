@@ -65,3 +65,14 @@ On servers with [HerikaServer #96](https://github.com/Dwemer-Dynamics/HerikaServ
 Only an exact, unique existing NPC name is used because current events do not carry FormIDs. Unknown or ambiguous NPCs retain their state in the existing plugin table and are retried on the next state change. Existing rows are retained; there is no bulk backfill or profile creation. Global settings stay in their current table.
 
 The existing table remains the live prompt/state cache. Ordinary NPC snapshots include the copied data; history rollback does not rewind the live cache, and subsequent events refresh the NPC copy. Older servers without the API or migrated column keep their existing behavior. Optional copy failures log a warning without interrupting live state. No client change or extension migration is required.
+
+## CHIM
+
+The `chim4/` folder holds an optional version for CHIM (the new CHIM plugin system). The CHIM (Legacy) files above are unchanged.
+
+| You run | Install |
+| --- | --- |
+| **CHIM** | Build one mod from `chim4/CHIM/Plugins/chim-bisr/` plus its compiled scripts. No release ZIP holds the CHIM version yet. Steps in [chim4/CHIM/Plugins/chim-bisr/README.md](chim4/CHIM/Plugins/chim-bisr/README.md). |
+| **CHIM (Legacy)** | As before: `BiSR-CHIM-Patch.zip` and `CHIM-BiSR.tar.gz`. |
+
+Install one of the two, not both.
